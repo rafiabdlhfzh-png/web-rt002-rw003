@@ -1,0 +1,17 @@
+WEB RT 002 / RW 003 DESA BABAKAN
+
+1) WEB UMUM (warga, tanpa login)   -> umum/index.html
+2) WEB ADMIN (Admin, wajib login) -> admin/login.html
+
+Akun awal (WAJIB diganti saat login pertama, sistem akan memaksa):
+  Admin : nama pengguna "admin"  / sandi "Admin@2026"
+
+Fitur keamanan admin: login, sandi di-hash bergaram, akun terkunci 5 menit
+setelah 5x salah, keluar otomatis saat tidak aktif, menu Keamanan Akun
+(ganti username/sandi, riwayat login, reset data demo),
+semua halaman admin hanya bisa dibuka setelah login.
+
+CATATAN PENTING: ini versi statis (tanpa server). Pembatasan akses berjalan di
+browser sehingga cukup untuk simulasi/penggunaan ringan, tetapi BUKAN keamanan
+sungguhan. Untuk dipakai sebenarnya, login dan data harus diproses di server
+dengan database (mis. PHP/Laravel, Node.js, atau Firebase).
