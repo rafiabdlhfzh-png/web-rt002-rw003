@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iuran dan Kas RT | Web Umum RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="umum" data-halaman="iuran" data-judul="Iuran dan Kas RT">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Iuran dan Kas RT</b></nav><h1>Iuran dan Kas RT</h1><p>Cek iuran Anda dan pantau kas RT.</p></div></header>
+<section class="card" id="cek"><h3>Cek Iuran Saya</h3><p class="sub">Iuran Rp 50.000 per bulan, paling lambat tanggal 10.</p>
+<form data-form="cek" class="cek-form"><div class="baris2"><div class="field"><label for="c-nik">NIK (16 digit)</label><input id="c-nik" name="nik" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required placeholder="3603..."></div><div class="field"><label for="c-lahir">Tanggal Lahir</label><input id="c-lahir" name="lahir" type="date" required></div></div><button type="submit" class="btn primer" style="width:100%">Cek iuran saya</button></form>
+<div class="bulan-grid" id="saya" style="margin-top:20px"></div></section>
+<h3 class="bagian">Kas RT</h3>
+<div class="ringkas" id="kasRingkas"></div>
+<h3 class="bagian">Kas dalam diagram</h3>
+<div class="dg-bento">
+<section class="dg dg-a" data-hidup><h3>Iuran bulan ini</h3><div id="dgDonut"></div></section>
+<section class="dg dg-b2" data-hidup><h3>Saldo kas dari waktu ke waktu</h3><div id="dgSaldo"></div></section>
+<section class="dg dg-c" data-hidup><h3>Masuk dan keluar tiap bulan</h3><div id="dgGrup"></div></section>
+<section class="dg dg-d" data-hidup><h3>Iuran lunas per bulan (%)</h3><div id="dgRing"></div></section>
+<section class="dg dg-e" data-hidup><h3>Cara bayar</h3><div id="dgMetode"></div></section>
+<section class="dg dg-f" data-hidup><h3>Ke mana uang kas pergi</h3><div id="dgKeluar"></div></section>
+</div>
+<div class="grid dua">
+<section class="card"><h3>Pemasukan Kas</h3><p class="sub">Ribu rupiah, 6 bulan terakhir</p><div class="chart" id="grafik"></div></section>
+<section class="card"><h3>Penggunaan Kas</h3><div class="scroll"><table class="tbl" style="min-width:0"><tbody id="keluar"></tbody></table></div></section>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/umum-cek.js"></script>
+<script src="../shared/js/kas-diagram.js"></script>
+<script src="../shared/js/umum-kas.js"></script>
+</body>
+</html>

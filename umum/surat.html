@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layanan Surat Pengantar | Web Umum RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="umum" data-halaman="surat" data-judul="Layanan Surat Pengantar">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Layanan Surat Pengantar</b></nav><h1>Layanan Surat Pengantar</h1><p>Ajukan, pantau, lalu cetak setelah disetujui.</p></div></header>
+<div class="grid split">
+<section class="card"><h3>Ajukan Surat Baru</h3><p class="sub">Isi data sesuai KTP.</p>
+<form data-form="surat">
+<div class="field"><label for="s-nik">NIK (16 digit)</label><input id="s-nik" name="nik" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required></div>
+<div class="field"><label for="s-lahir">Tanggal Lahir</label><input id="s-lahir" name="lahir" type="date" required></div>
+<div class="field"><label for="s-jenis">Jenis Surat</label><select id="s-jenis" name="jenis"></select></div>
+<div class="field"><label for="s-perlu">Keperluan</label><textarea id="s-perlu" name="keperluan" required placeholder="Contoh: Pembuatan KTP elektronik karena hilang"></textarea></div>
+<button type="submit" class="btn primer" style="width:100%">Ajukan surat</button>
+</form></section>
+<section class="card" id="cek"><h3>Cek Status Surat Saya</h3><p class="sub">Masukkan NIK dan tanggal lahir.</p>
+<form data-form="cek" class="cek-form"><div class="baris2"><div class="field"><label for="c-nik">NIK (16 digit)</label><input id="c-nik" name="nik" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" required placeholder="3603..."></div><div class="field"><label for="c-lahir">Tanggal Lahir</label><input id="c-lahir" name="lahir" type="date" required></div></div><button type="submit" class="btn primer" style="width:100%">Cek status surat</button></form>
+<div id="hasil" style="margin-top:20px"></div></section>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/umum-cek.js"></script>
+<script src="../shared/js/umum-surat.js"></script>
+</body>
+</html>

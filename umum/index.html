@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beranda | Web Umum RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="umum" data-halaman="beranda" data-judul="Beranda">
+<header class="topbar" id="topbar"></header>
+<section class="gang" aria-labelledby="jh">
+<img class="gang-foto" src="../shared/img/gang-rt.jpg" alt="Jalan lingkungan RT dengan rumah berpagar, tanaman dalam pot, dan pohon peneduh" width="1599" height="1066" fetchpriority="high">
+<div class="gang-isi"><h1 id="jh">Urus surat dan cek iuran tanpa antre di rumah Pak RT</h1></div>
+<a class="titik" style="left:23%;top:50%" href="surat.html"><i></i><span>Ajukan surat dari rumah</span></a><a class="titik" style="left:52%;top:77%" href="kas.html"><i></i><span>Lihat kas RT</span></a><a class="titik" style="left:82%;top:47%" href="agenda.html"><i></i><span>Agenda lingkungan</span></a><div class="lencana" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="lk" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#f0a91b"/><text font-size="10" font-weight="800" fill="#2b2118"><textPath href="#lk" textLength="284" lengthAdjust="spacing">RT 002 • RW 003 • KP. DUKUH • BABAKAN •</textPath></text><path d="M44 63 60 49l16 14v15H44z M56 78V68h8v10" fill="none" stroke="#2b2118" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+<div class="gang-bawah wrap"><div class="actions"><a class="btn primer" href="surat.html">Ajukan surat</a><a class="btn" href="kas.html#cek">Cek iuran saya</a></div><aside class="plang" id="plang" aria-label="Ringkasan kas"></aside></div>
+</section>
+<div class="spanduk" aria-label="Info terbaru" id="spanduk"></div>
+<main id="konten" class="wrap">
+<div class="bento" id="layanan"></div>
+<section class="kas-bagian"><div class="kas-teks"><h2>Buku kas yang terbuka untuk warga</h2><p>Setiap rupiah iuran dan pengeluaran RT dicatat dan bisa dilihat siapa saja. Pemasukan enam bulan terakhir, dalam ribu rupiah.</p><p><a class="btn kecil" href="kas.html">Lihat kas lengkap</a></p></div>
+<div class="kas-isi" data-hidup><div class="chart" id="grafik"></div><div class="buku" id="keluar"></div></div></section>
+<section class="agenda-bagian"><h2>Setelah itu, ada apa di lingkungan kita</h2><div class="agenda-daftar" id="agenda"></div></section>
+<section class="papan"><h2>Papan pengumuman</h2><div class="rel"><a href="galeri.html"><img src="../shared/img/poster-kerjabakti.svg" alt="Poster Kerja Bakti" loading="lazy"><span>Kerja Bakti</span></a><a href="galeri.html"><img src="../shared/img/poster-rapat.svg" alt="Poster Rapat Warga" loading="lazy"><span>Rapat Warga</span></a><a href="galeri.html"><img src="../shared/img/poster-keamanan.svg" alt="Poster Ronda Malam" loading="lazy"><span>Ronda Malam</span></a><a href="galeri.html"><img src="../shared/img/poster-sosial.svg" alt="Poster Santunan Warga" loading="lazy"><span>Santunan Warga</span></a><a href="galeri.html"><img src="../shared/img/poster-iuran.svg" alt="Poster Iuran Warga" loading="lazy"><span>Iuran Warga</span></a></div></section>
+<section class="alur-bagian"><h2>Dari pengajuan sampai surat di tangan</h2><ol class="alur-ol"><li><b>Ajukan</b><span>Pilih jenis surat, isi NIK dan keperluan.</span></li><li><b>Diverifikasi</b><span>Admin RT memeriksa data Anda.</span></li><li><b>Disetujui</b><span>Surat mendapat nomor resmi.</span></li><li><b>Cetak</b><span>Unduh dan bawa ke kantor desa.</span></li></ol></section>
+<section class="faq-bagian"><h2>Yang sering ditanyakan ke Pak RT</h2><div class="faq" id="faq"></div></section>
+<section class="join"><div><h2>Butuh surat pengantar hari ini?</h2><p style="margin-top:10px">Ajukan dari rumah, ambil setelah disetujui.</p></div><a class="btn" href="surat.html">Ajukan sekarang <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></a></section>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/umum-beranda.js"></script>
+</body>
+</html>
