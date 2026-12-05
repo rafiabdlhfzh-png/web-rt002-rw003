@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kas Iuran Warga | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('admin');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="iuran" data-judul="Kas Iuran Warga">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Kas Iuran Warga</b></nav><h1>Kas Iuran Warga</h1><p>Catat iuran dan pantau kepatuhan warga.</p></div></header>
+<div class="ringkas" id="ringkas"></div>
+<div class="grid split">
+<section class="card"><h3>Catat Pembayaran Iuran</h3>
+<form data-form="iuran">
+<div class="field"><label for="i-warga">Nama Warga</label><select id="i-warga" name="wargaId" required></select></div>
+<div class="field"><label for="i-periode">Periode Bulan</label><input id="i-periode" name="periode" type="month" required></div>
+<div class="field"><label for="i-nominal">Nominal Iuran (Rp)</label><input id="i-nominal" name="nominal" type="number" min="1000" step="1000" required></div>
+<div class="field"><label for="i-metode">Metode Pembayaran</label><select id="i-metode" name="metode"><option>Tunai</option><option>Transfer</option></select></div>
+<button type="submit" class="btn primer" style="width:100%">Catat pembayaran</button>
+</form></section>
+<section class="card"><h3>Status Pembayaran per Periode</h3><p class="sub">Sel hijau untuk kuitansi, sel abu-abu untuk mencatat.</p><div class="scroll"><table class="matriks" id="matriks"></table></div></section>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/iuran.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Data Kependudukan Warga | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('admin');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="warga" data-judul="Data Kependudukan Warga">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Data Kependudukan Warga</b></nav><h1>Data Kependudukan Warga</h1><p>Kepala keluarga terdaftar di RT 002 / RW 003.</p></div></header>
+<div class="ringkas" id="ringkas"></div>
+<section class="card">
+<div class="kepala-kartu"><div><h3>Daftar Kepala Keluarga</h3><p class="sub" id="jumlah"></p></div><button type="button" class="btn primer" data-act="tambah">+ Tambah Data Warga</button></div>
+<div class="toolbar"><input class="cari" id="cari" type="search" placeholder="Cari nama, NIK, atau nomor rumah" aria-label="Cari data warga"><select id="status" aria-label="Filter status kependudukan" style="width:auto"><option value="semua">Semua Status</option><option>Warga Tetap</option><option>Warga Kontrak</option></select></div>
+<div class="scroll"><table class="tbl"><thead><tr><th>Nama Kepala Keluarga</th><th>NIK</th><th>No. KK</th><th>No. Rumah</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="isi"></tbody></table></div>
+</section>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/warga.js"></script>
+</body>
+</html>

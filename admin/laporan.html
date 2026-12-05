@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Laporan Kas dan Pengeluaran | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('admin');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="laporan" data-judul="Laporan Kas dan Pengeluaran">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Laporan Kas dan Pengeluaran</b></nav><h1>Laporan Kas dan Pengeluaran</h1><p>Kas, arus kas, dan pengeluaran.</p></div></header>
+<div class="ringkas" id="ringkas"></div>
+<div class="grid dua">
+<section class="card"><div class="kepala-kartu"><div><h3>Rincian Arus Kas</h3></div><button type="button" class="btn primer" data-act="cetak-laporan">Cetak Laporan Resmi</button></div><div class="scroll"><table class="tbl"><thead><tr><th>Tanggal</th><th>Uraian</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Saldo</th></tr></thead><tbody id="kas"></tbody></table></div></section>
+<div class="grid">
+<section class="card"><h3>Catat Pengeluaran</h3>
+<form data-form="pengeluaran">
+<div class="field"><label for="p-tgl">Tanggal</label><input id="p-tgl" name="tanggal" type="date" required></div>
+<div class="field"><label for="p-uraian">Uraian Pengeluaran</label><input id="p-uraian" name="uraian" required placeholder="Contoh: Pembelian alat kebersihan"></div>
+<div class="field"><label for="p-nominal">Nominal (Rp)</label><input id="p-nominal" name="nominal" type="number" min="1000" step="500" required></div>
+<button type="submit" class="btn primer" style="width:100%">Simpan pengeluaran</button>
+</form></section>
+</div>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/laporan.js"></script>
+</body>
+</html>

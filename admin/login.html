@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Login Pengurus | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="login">
+<div class="login">
+<section class="login-info">
+<div class="brand-mini"><img src="../shared/logo.svg" alt="" width="46" height="46"><span>RT 002 / RW 003</span></div>
+<h1>Area khusus pengurus RT</h1>
+<p>Halaman ini hanya untuk Admin RT. Masuk dengan nama pengguna dan kata sandi yang diberikan kepada Anda.</p>
+<ul>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>Kata sandi disimpan terenkripsi</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>Akun terkunci otomatis setelah 5 kali salah</li>
+<li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>Keluar otomatis bila tidak aktif</li>
+</ul>
+</section>
+<section class="login-form"><div class="login-kotak">
+<div class="kunci"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg></div>
+<h2>Masuk ke admin</h2>
+<p>Admin RT 002 / RW 003</p>
+<div class="info-biru" id="info">Sesi Anda berakhir. Silakan masuk kembali.</div>
+<div class="galat" id="galat" role="alert"></div>
+<form id="form" autocomplete="on">
+<div class="field"><label for="u">Nama pengguna</label><input id="u" name="username" required autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+<div class="field"><label for="p">Kata sandi</label><div class="sandi-baris"><input id="p" name="password" type="password" required autocomplete="current-password"><button type="button" id="lihat">Tampilkan</button></div></div>
+<button type="submit" class="btn primer">Masuk</button>
+</form>
+<p class="kembali">Bukan pengurus? <a href="../umum/index.html">Kembali ke web umum</a></p>
+</div></section>
+</div>
+<script src="../shared/js/auth.js"></script>
+<script>
+(function () {
+  var s = Auth.sesi();
+  if (s) { location.replace(s.wajibGanti ? 'keamanan.html' : 'dasbor-admin.html'); return; }
+  if (/sesi=habis/.test(location.search)) document.getElementById('info').classList.add('tampil');
+  var g = document.getElementById('galat'), p = document.getElementById('p');
+  document.getElementById('lihat').addEventListener('click', function () { p.type = p.type === 'password' ? 'text' : 'password'; this.textContent = p.type === 'password' ? 'Tampilkan' : 'Sembunyikan'; });
+  document.getElementById('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var r = Auth.masuk(document.getElementById('u').value, p.value);
+    if (!r.ok) { g.textContent = r.pesan; g.classList.add('tampil'); p.value = ''; p.focus(); return; }
+    location.replace(r.wajibGanti ? 'keamanan.html' : 'dasbor-admin.html');
+  });
+}());
+</script>
+</body>
+</html>

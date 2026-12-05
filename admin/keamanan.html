@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keamanan Akun | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('*');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="lock" data-judul="Keamanan Akun">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Keamanan Akun</b></nav><h1>Keamanan Akun</h1><p>Kelola akun dan pantau riwayat masuk.</p></div></header>
+<div id="peringatan"></div>
+<div class="grid dua">
+<section class="card"><h3>Ganti Nama Pengguna dan Kata Sandi</h3><p class="sub">Gunakan kata sandi yang unik.</p>
+<form data-form="akun" autocomplete="off">
+<div class="field"><label for="k-lama">Kata sandi saat ini</label><div class="sandi-baris"><input id="k-lama" name="lama" type="password" required autocomplete="current-password"><button type="button" data-act="sandi" data-target="k-lama">Tampilkan</button></div></div>
+<div class="field"><label for="k-user">Nama pengguna</label><input id="k-user" name="username" required minlength="4" maxlength="20" autocomplete="username"></div>
+<div class="field"><label for="k-baru">Kata sandi baru</label><div class="sandi-baris"><input id="k-baru" name="baru" type="password" autocomplete="new-password"><button type="button" data-act="sandi" data-target="k-baru">Tampilkan</button></div></div>
+<div id="meter"></div>
+<div class="field"><label for="k-ulang">Ulangi kata sandi baru</label><input id="k-ulang" name="ulang" type="password" autocomplete="new-password"></div>
+<button type="submit" class="btn primer" style="width:100%">Simpan perubahan</button>
+</form></section>
+<div class="grid">
+<section class="card"><h3>Status Keamanan</h3><ul class="status-list" id="status"></ul></section>
+<section class="card"><h3>Sesi Login</h3><p class="sub">Keluar otomatis bila tidak aktif.</p><div class="field" style="margin:0"><label for="timeout">Batas waktu tidak aktif</label><select id="timeout"><option value="5">5 menit</option><option value="10">10 menit</option><option value="15">15 menit</option><option value="30">30 menit</option><option value="60">60 menit</option></select></div></section>
+</div>
+</div>
+<section class="card" style="margin-top:20px"><h3>Riwayat Login</h3><div class="scroll"><table class="tbl" style="min-width:0"><thead><tr><th>Pengguna dan waktu</th><th>Keterangan</th><th class="num">Hasil</th></tr></thead><tbody id="riwayat"></tbody></table></div></section>
+<section class="card zona" id="khusus-admin" style="margin-top:20px" hidden><h3>Kelola Data</h3><p class="sub">Khusus Admin</p>
+<div class="baris-info"><div><b>Reset data demo</b><small>Mengembalikan data warga, iuran, dan surat ke kondisi awal simulasi.</small></div><button type="button" class="btn bahaya" data-act="reset">Reset data demo</button></div></section>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/keamanan.js"></script>
+</body>
+</html>

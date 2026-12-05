@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agenda dan Pengumuman | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('admin');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="kegiatan" data-judul="Agenda dan Pengumuman">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Agenda dan Pengumuman</b></nav><h1>Agenda dan Pengumuman</h1><p>Jadwal yang tampil di portal warga.</p></div></header>
+<div class="grid split">
+<section class="card"><h3>Tambah Agenda</h3>
+<form data-form="kegiatan">
+<div class="field"><label for="k-judul">Judul Kegiatan</label><input id="k-judul" name="judul" required></div>
+<div class="baris2"><div class="field"><label for="k-tgl">Tanggal</label><input id="k-tgl" name="tanggal" type="date" required></div><div class="field"><label for="k-kat">Kategori</label><select id="k-kat" name="kategori"></select></div></div>
+<div class="field"><label for="k-lokasi">Lokasi</label><input id="k-lokasi" name="lokasi" required></div>
+<div class="field"><label for="k-ket">Keterangan</label><textarea id="k-ket" name="ket" required></textarea></div>
+<button type="submit" class="btn primer" style="width:100%">Simpan agenda</button>
+</form></section>
+<section class="card"><h3>Daftar Agenda</h3><p class="sub">Diurutkan dari yang paling dekat</p><div class="chips" id="chips"></div><div class="timeline" id="daftar"></div></section>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/kegiatan.js"></script>
+</body>
+</html>

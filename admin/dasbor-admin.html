@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dasbor Admin | Admin RT 002 / RW 003</title>
+<link rel="icon" href="../shared/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../shared/logo.svg">
+<meta name="theme-color" content="#f0a91b">
+<script src="../shared/js/theme.js"></script>
+<script src="../shared/js/auth.js"></script>
+<script>Auth.jaga('admin');</script>
+<link rel="stylesheet" href="../shared/css/style.css">
+<link rel="stylesheet" href="../shared/css/portal.css">
+<link rel="stylesheet" href="../shared/css/tema.css">
+<script src="../shared/js/tema.js" defer></script>
+</head>
+<body data-portal="admin" data-halaman="beranda" data-judul="Dasbor Admin">
+<header class="topbar" id="topbar"></header>
+<main id="konten" class="wrap">
+<header class="page-intro banner"><div><nav class="crumb" aria-label="Jejak halaman"><a href="index.html">Beranda</a><span>/</span><b>Dasbor Admin</b></nav><h1>Dasbor Admin</h1><p>Surat, data warga, iuran, dan kas RT dalam satu tempat.</p></div></header>
+<h3 class="bagian">Surat dan warga</h3>
+<div class="grid kpis" id="kpiSurat" style="margin-top:0"></div>
+<div class="grid dua">
+<section class="card"><div class="kepala-kartu"><div><h3>Perlu Tindakan</h3></div></div><div id="pending"></div></section>
+<section class="card"><h3>Rekap Penerbitan Surat</h3><div id="rekap"></div></section>
+</div>
+<h3 class="bagian" style="margin-top:34px">Kas dan iuran</h3>
+<div class="grid kpis" id="kpiKas"></div>
+<div class="grid dua">
+<section class="card"><h3>Pemasukan Kas</h3><p class="sub">Ribu rupiah, 6 bulan terakhir</p><div class="chart" id="grafik"></div></section>
+<section class="card"><div class="kepala-kartu"><div><h3>Belum Membayar</h3></div></div><div id="belum"></div></section>
+</div>
+<section class="card" style="margin-top:20px"><div class="kepala-kartu"><div><h3>Pengeluaran Terbaru</h3></div><a class="btn kecil" href="laporan.html">Catat pengeluaran</a></div><div class="scroll"><table class="tbl"><tbody id="keluar"></tbody></table></div></section>
+<h3 class="bagian" style="margin-top:34px">Menu Kerja</h3>
+<div class="grid layanan tiga" id="layanan"></div>
+<div class="grid dua" style="margin-top:28px">
+<section class="card"><h3>Aktivitas Surat Terbaru</h3><div class="scroll"><table class="tbl"><tbody id="aktivitas"></tbody></table></div></section>
+<section class="card"><h3>Agenda Terdekat</h3><div class="timeline" id="agenda"></div></section>
+</div>
+</main>
+<footer id="kaki"></footer>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot"></div>
+<script src="../shared/js/data.js"></script>
+<script src="../shared/js/sek-aksi.js"></script>
+<script src="../shared/js/admin-beranda.js"></script>
+</body>
+</html>
