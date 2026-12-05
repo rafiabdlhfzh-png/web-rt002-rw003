@@ -1,0 +1,42 @@
+/* Halaman login, keamanan akun, dan pelengkap portal */
+.akun select{width:auto;max-width:190px;min-height:38px;padding:7px 12px;font-size:.88rem}
+.top-cta+.akun{margin-left:8px}
+
+/* Login admin */
+body[data-portal=login]{min-height:100vh}
+.login{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh}
+.login-info{position:relative;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:56px max(32px,6vw);color:var(--deep-ink);background:var(--deep)}
+.login-info .brand-mini{display:flex;align-items:center;gap:12px;font:800 1.35rem var(--head)}.login-info .brand-mini img{border-radius:12px}
+.login-info h1{max-width:14ch;font-size:clamp(2rem,3.4vw,2.8rem);color:var(--deep-ink)}
+.login-info p{max-width:40ch;color:var(--deep-muted)}
+.login-info ul{display:flex;flex-direction:column;gap:14px;margin-top:8px;padding:0;list-style:none}
+.login-info li{display:flex;align-items:center;gap:12px;font-size:.94rem;color:var(--deep-muted)}
+.login-info li .ico{flex:none;width:36px;height:36px;padding:8px;color:var(--deep-ink);background:rgba(255,255,255,.16);border-radius:10px}
+.login-form{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.login-kotak{width:100%;max-width:400px}
+.login-kotak .kunci{display:grid;place-items:center;width:52px;height:52px;margin-bottom:20px;color:#fff;background:var(--accent);border-radius:14px}.login-kotak .kunci .ico{width:24px;height:24px;vertical-align:0}
+.login-kotak h2{margin-bottom:6px;font-size:1.7rem}.login-kotak>p{margin-bottom:26px;color:var(--muted)}
+.sandi-baris{position:relative}.sandi-baris input{padding-right:110px}
+.sandi-baris button{position:absolute;top:50%;right:8px;transform:translateY(-50%);padding:6px 12px;font:600 .8rem var(--body);color:var(--accent);background:none;border:0;cursor:pointer}
+.galat{display:none;margin-bottom:16px;padding:12px 14px;font-size:.88rem;color:var(--bad);background:var(--bad-bg);border-radius:10px}.galat.tampil{display:block}
+.info-biru{display:none;margin-bottom:16px;padding:12px 14px;font-size:.88rem;color:var(--in);background:var(--in-bg);border-radius:10px}.info-biru.tampil{display:block}
+.login-kotak .btn.primer{width:100%;padding:13px}
+.login-kotak .kembali{display:block;margin-top:22px;text-align:center;font-size:.9rem;color:var(--muted)}.login-kotak .kembali a{font-weight:600;color:var(--accent)}
+@media(max-width:860px){.login{grid-template-columns:1fr}.login-info{padding:36px 24px;min-height:0}.login-info ul{display:none}.login-info h1{font-size:1.9rem}}
+
+/* Keamanan akun */
+.batang-sandi{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 6px}
+.batang-sandi i{height:5px;background:var(--s2);border-radius:99px}
+.batang-sandi.s1 i:nth-child(-n+1){background:var(--bad)}.batang-sandi.s2 i:nth-child(-n+2){background:var(--warn)}.batang-sandi.s3 i:nth-child(-n+3){background:var(--warn)}.batang-sandi.s4 i:nth-child(-n+4){background:var(--ok)}.batang-sandi.s5 i{background:var(--accent)}
+#meter small{color:var(--muted)}
+.syarat{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin:10px 0 18px;padding:0;list-style:none;font-size:.8rem;color:var(--muted)}
+.syarat li::before{content:"\25CB";margin-right:6px}.syarat li.ok{color:var(--ok)}.syarat li.ok::before{content:"\25CF"}
+.status-list{display:flex;flex-direction:column;gap:10px;padding:0;list-style:none}
+.status-list li{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:.9rem;background:var(--s2);border-radius:10px}
+.status-list li span{display:grid;flex:none;place-items:center;width:28px;height:28px;border-radius:50%}
+.status-list li.ok span{color:var(--ok);background:var(--ok-bg)}.status-list li.bad span{color:var(--warn);background:var(--warn-bg)}
+.notice.peringatan{margin:0 0 20px;border-color:var(--warn)}.notice.peringatan .ico{color:var(--warn)}
+.sementara{margin:12px 0 0;padding:16px;text-align:center;font:600 1.3rem/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;background:var(--s2);border:1px dashed var(--accent);border-radius:10px;user-select:all}
+.zona{border-color:var(--bad)}
+.cek-form{margin-bottom:0}
+.login-info .brand-mini img{padding:3px;background:#fff}
